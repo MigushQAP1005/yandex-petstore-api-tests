@@ -1,0 +1,52 @@
+# Импортируем нужные библиотеки
+# requests - для отправки HTTP запросов к API
+# json - для работы с JSON данными
+import requests
+import json
+
+# Создаем класс для работы с PetStore API
+class PetStoreAPI:
+    # Это конструктор класса, вызывается при создании объекта
+    def __init__(self):
+        # Базовый URL API - адрес, к которому будем обращаться
+        self.base_url = "https://petstore.swagger.io/v2"
+    
+    # Метод для получения информации о питомце по ID
+    def get_pet_by_id(self, pet_id):
+        """GET /pet/{petId} - найти питомца по ID"""
+        # Отправляем GET запрос к API
+        response = requests.get(f"{self.base_url}/pet/{pet_id}")
+        # Возвращаем ответ от сервера
+        return response
+    
+    # Метод для создания нового питомца
+    def create_pet(self, pet_data):
+        """POST /pet - создать нового питомца"""
+        # Указываем заголовок, что отправляем JSON данные
+        headers = {'Content-Type': 'application/json'}
+        # Отправляем POST запрос с данными питомца
+        response = requests.post(
+            f"{self.base_url}/pet",           # URL куда отправляем
+            data=json.dumps(pet_data),        # Данные питомца в JSON формате
+            headers=headers                   # Заголовки запроса
+        )
+        return response
+    
+    # Метод для обновления информации о питомце
+    def update_pet(self, pet_data):
+        """PUT /pet - обновить питомца"""
+        headers = {'Content-Type': 'application/json'}
+        # Отправляем PUT запрос для обновления данных
+        response = requests.put(
+            f"{self.base_url}/pet",
+            data=json.dumps(pet_data),
+            headers=headers
+        )
+        return response
+    
+    # Метод для удаления питомца
+    def delete_pet(self, pet_id):
+        """DELETE /pet/{petId} - удалить питомца"""
+        # Отправляем DELETE запрос
+        response = requests.delete(f"{self.base_url}/pet/{pet_id}")
+        return response
